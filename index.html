@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatolia Labs | Open Source Development</title>
+    <style>
+        :root {
+            --bg-color: #090a0f;
+            --panel-bg: #12141d;
+            --text-main: #e0e6ed;
+            --text-muted: #8b949e;
+            --neon-cyan: #00e5ff;
+            --neon-red: #ff0044;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 10%;
+            background-color: rgba(9, 10, 15, 0.95);
+            border-bottom: 1px solid #2d313f;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            height: 40px;
+            width: auto;
+            margin-right: 15px;
+            filter: drop-shadow(0 0 5px rgba(0,229,255,0.3));
+        }
+
+        .brand-text {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+        
+        .brand-text span {
+            color: var(--neon-cyan);
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 120px 20px 80px;
+            background: linear-gradient(rgba(9, 10, 15, 0.85), rgba(9, 10, 15, 0.95)), url('anatolialabs-background.png') no-repeat center center;
+            background-size: cover;
+            border-bottom: 1px solid #2d313f;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            text-shadow: 0 0 5px rgba(0,0,0,0.8);
+        }
+
+        /* Projects Section */
+        .projects-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--text-main);
+            border-bottom: 2px solid #2d313f;
+            display: inline-block;
+            padding-bottom: 10px;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .project-card {
+            background-color: var(--panel-bg);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+            border: 1px solid #2d313f;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.1);
+            border-color: var(--neon-cyan);
+        }
+
+        .project-img {
+            width: 300px;
+            background-color: #0d0f18;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .project-img img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 10px rgba(0,229,255,0.3));
+        }
+
+        .project-info {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .project-info h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .project-info h2 span {
+            color: var(--neon-red);
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: transparent;
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .btn:hover {
+            background-color: var(--neon-cyan);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: var(--panel-bg);
+            margin-top: 80px;
+            border-top: 1px solid #2d313f;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+            color: var(--neon-cyan);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: var(--text-main);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--neon-cyan);
+        }
+
+        footer a:hover {
+            color: var(--neon-cyan);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="brand-container">
+            <img src="anatolialabs-logo.jpg" alt="Anatolia Labs Logo" class="brand-logo">
+            <div class="brand-text">Anatolia<span>Labs</span></div>
+        </a>
+        <div class="nav-links">
+            <a href="#projects" data-i18n="nav_projects">Projeler</a>
+            <a href="#contact" data-i18n="nav_contact">İletişim</a>
+            <a href="https://github.com/AnatoliaLabs">GitHub</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1 data-i18n="header_title">Açık Kaynak, Maksimum Performans</h1>
+        <p data-i18n="header_desc">Anatolia Labs, performansı donanım sınırlarına kadar zorlayan, minimalist ve özgür yazılım projeleri geliştiren bağımsız bir topluluktur.</p>
+    </header>
+
+    <section id="projects" class="projects-container">
+        <h2 class="section-title" data-i18n="flagship_title">Amiral Gemisi Projemiz</h2>
+        
+        <div class="project-card">
+            <div class="project-img">
+                <img src="anatol-x-logo.png" alt="Anatol-X Linux">
+            </div>
+            <div class="project-info">
+                <h2>Anatol-<span>X</span> Linux</h2>
+                <p data-i18n="anatolx_desc">Debian Testing tabanlı, standart bir masaüstü sistemini bir performans canavarına dönüştürmek için tasarlanmış özel bir Linux dağıtımı. Liquorix Kernel, Zen Tuning ve siber-neon tasarım dili ile gereksiz yazılımlardan arındırılmış saf güç.</p>
+                <a href="https://github.com/AnatoliaLabs/Anatol-X" class="btn" data-i18n="github_btn">GitHub Deposuna Git</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h3 data-i18n="footer_contact">İletişim</h3>
+        <p data-i18n="footer_desc">Projelerimiz hakkında geri bildirim vermek veya destek olmak için bize ulaşın.</p>
+        <p><span data-i18n="footer_email">E-Posta:</span> <a href="mailto:anatoliaosf@proton.me">anatoliaosf@proton.me</a></p>
+        <div class="copyright" data-i18n="footer_copy">
+            &copy; 2026 Anatolia Labs. Tüm hakları açık kaynak felsefesiyle saklıdır.
+        </div>
+    </footer>
+
+    <!-- Dil Algılama ve Çeviri Betiği -->
+    <script>
+        const translations = {
+            "tr": {
+                "nav_projects": "Projeler",
+                "nav_contact": "İletişim",
+                "header_title": "Açık Kaynak, Maksimum Performans",
+                "header_desc": "Anatolia Labs, performansı donanım sınırlarına kadar zorlayan, minimalist ve özgür yazılım projeleri geliştiren bağımsız bir topluluktur.",
+                "flagship_title": "Amiral Gemisi Projemiz",
+                "anatolx_desc": "Debian Testing tabanlı, standart bir masaüstü sistemini bir performans canavarına dönüştürmek için tasarlanmış özel bir Linux dağıtımı. Liquorix Kernel, Zen Tuning ve siber-neon tasarım dili ile gereksiz yazılımlardan arındırılmış saf güç.",
+                "github_btn": "GitHub Deposuna Git",
+                "footer_contact": "İletişim",
+                "footer_desc": "Projelerimiz hakkında geri bildirim vermek veya destek olmak için bize ulaşın.",
+                "footer_email": "E-Posta: ",
+                "footer_copy": "&copy; 2026 Anatolia Labs. Tüm hakları açık kaynak felsefesiyle saklıdır."
+            },
+            "en": {
+                "nav_projects": "Projects",
+                "nav_contact": "Contact",
+                "header_title": "Open Source, Maximum Performance",
+                "header_desc": "Anatolia Labs is an independent community developing minimalist and free software projects that push performance to hardware limits.",
+                "flagship_title": "Our Flagship Project",
+                "anatolx_desc": "A custom Linux distribution based on Debian Testing, designed to transform a standard desktop system into a performance monster. Pure power stripped of bloatware with Liquorix Kernel, Zen Tuning, and a cyber-neon design language.",
+                "github_btn": "Go to GitHub Repository",
+                "footer_contact": "Contact",
+                "footer_desc": "Contact us to give feedback on our projects or to support us.",
+                "footer_email": "E-Mail: ",
+                "footer_copy": "&copy; 2026 Anatolia Labs. All rights reserved with open source philosophy."
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Tarayıcı dilini tespit et
+            const userLang = navigator.language || navigator.userLanguage;
+            
+            // Eğer dil kodu 'tr' ile başlıyorsa Türkçe, değilse İngilizce kullan
+            const lang = userLang.toLowerCase().startsWith("tr") ? "tr" : "en";
+            
+            // HTML belgesinin dil özniteliğini güncelle
+            document.documentElement.lang = lang;
+
+            // data-i18n etiketine sahip tüm elementlerin içeriğini değiştir
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        });
+    </script>
+</body>
+</html>
